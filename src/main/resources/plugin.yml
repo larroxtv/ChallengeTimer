@@ -1,0 +1,12 @@
+name: ChallengeTimer
+version: '1.0'
+main: dev.larrox.challengeTimer.ChallengeTimer
+api-version: '1.21'
+authors: [ Larrox ]
+website: larrox.dev
+commands:
+  timer:
+    description: Manage the challenge timer
+    usage: /<command> <start|stop|reset|time>
+    permission: challengetimer.use
+    permission-message: '&cYou do not have permission to use this command.'
