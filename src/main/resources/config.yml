@@ -1,0 +1,48 @@
+timer:
+  gradient:
+    color1: '#707CF7'
+    color2: '#F658CF'
+  format:
+    running: '%time%'
+    paused: 'Timer paused (%time%)'
+  timeFormat:
+    days: '%d'
+    hours: '%02d'
+    minutes: '%02d'
+    seconds: '%02d'
+    separator: ':'
+    showLabels: true
+    dayLabel: 'd'
+    hourLabel: 'h'
+    minuteLabel: 'm'
+    secondLabel: 's'
+
+messages:
+  prefix: '&8[&6Timer&8]'
+  timer-not-initialized: '&cTimer is not initialized.'
+  already-running: '&cThe timer is already running.'
+  not-running: '&cThe timer is not running.'
+  resumed: '&7Timer resumed by &f&l%player%&7.'
+  started: '&7Timer started by &f&l%player%&7.'
+  paused: '&7Timer paused by &f&l%player%&7.'
+  time-set: '&7Timer set to &6&l%time%&f seconds by &f&l%player%&7.'
+  time-set-singular: '&7Timer set to &6&l%time%&f second by &f&l%player%&7.'
+  reset: '&7Timer reset by &f&l%player%&7.'
+  hidden: '&7Timer hidden by &f&l%player%&7.'
+  shown: '&7Timer shown by &f&l%player%&7.'
+  reloaded: '&7Configuration reloaded by &f&l%player%&7!'
+  already-hidden: '&cTimer is already hidden.'
+  already-visible: '&cTimer is already visible.'
+  cannot-hide-running: '&cTimer cannot be hidden while running.'
+  invalid-number: '&cYour second parameter must be a number.'
+  usage-settime: '&7Usage&8: &6/timer &8settime &f<time>'
+  usage-help: |-
+    &7Usage&8: &6
+    &6/timer &8resume &7- Resume/Start the timer
+    &6/timer &8pause &7- Pause the timer
+    &6/timer &8settime &f<seconds> &7- Set the timer to a specific time
+    &6/timer &8reset &7- Reset the timer
+    &6/timer &8show &7- Show the timer
+    &6/timer &8hide &7- Hide the timer
+    &6/timer &8reload &7- Reload the configuration
+    &6/timer &8help &7- Show this help menu
