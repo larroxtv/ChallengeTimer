@@ -115,10 +115,10 @@ public class Timer {
                 timeStringBuilder.append(String.format(timeFormatDays + dayLabel, days));
             }
             if (hours > 0 || days > 0) {
-                if (timeStringBuilder.length() > 0) timeStringBuilder.append(" ");
+                if (!timeStringBuilder.isEmpty()) timeStringBuilder.append(" ");
                 timeStringBuilder.append(String.format(timeFormatHours + hourLabel, hours));
             }
-            if (timeStringBuilder.length() > 0) timeStringBuilder.append(" ");
+            if (!timeStringBuilder.isEmpty()) timeStringBuilder.append(" ");
             timeStringBuilder.append(String.format(timeFormatMinutes + minuteLabel, minutes));
             timeStringBuilder.append(" ");
             timeStringBuilder.append(String.format(timeFormatSeconds + secondLabel, seconds));
