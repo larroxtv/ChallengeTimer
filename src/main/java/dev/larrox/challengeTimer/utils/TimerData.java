@@ -68,18 +68,5 @@ public class TimerData {
             }
         }
     }
-
-    public void reload() {
-        try {
-            data.load(file);
-        } catch (Exception e) {
-            ChallengeTimer plugin = ChallengeTimer.getInstance();
-            if (plugin != null) {
-                plugin.getLogger().severe("Failed to reload timer-data file: " + e.getMessage());
-            } else {
-                e.printStackTrace();
-            }
-        }
-    }
 }
 
