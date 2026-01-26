@@ -48,19 +48,6 @@ public class Config {
         this.config = YamlConfiguration.loadConfiguration(file);
     }
 
-    public void save() {
-        try {
-            config.save(file);
-        } catch (IOException e) {
-            ChallengeTimer plugin = ChallengeTimer.getInstance();
-            if (plugin != null) {
-                plugin.getLogger().severe("Failed to save config file: " + e.getMessage());
-            } else {
-                e.printStackTrace();
-            }
-        }
-    }
-
     public void reload() {
         try {
             config.load(file);
@@ -72,9 +59,5 @@ public class Config {
                 e.printStackTrace();
             }
         }
-    }
-
-    public File getFile() {
-        return file;
     }
 }
