@@ -61,6 +61,19 @@ public class Config {
         }
     }
 
+    public void reload() {
+        try {
+            config.load(file);
+        } catch (Exception e) {
+            ChallengeTimer plugin = ChallengeTimer.getInstance();
+            if (plugin != null) {
+                plugin.getLogger().severe("Failed to reload config file: " + e.getMessage());
+            } else {
+                e.printStackTrace();
+            }
+        }
+    }
+
     public File getFile() {
         return file;
     }
