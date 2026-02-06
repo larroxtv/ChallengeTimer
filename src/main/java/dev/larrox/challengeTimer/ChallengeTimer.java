@@ -1,11 +1,15 @@
 package dev.larrox.challengeTimer;
 
-import dev.larrox.challengeTimer.commands.TimerCommand;
+import dev.larrox.challengeTimer.commands.TimerBrigadierCommand;
 import dev.larrox.challengeTimer.utils.Config;
 import dev.larrox.challengeTimer.utils.Timer;
 import dev.larrox.challengeTimer.utils.TimerData;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class ChallengeTimer extends JavaPlugin {
@@ -51,7 +55,12 @@ public class ChallengeTimer extends JavaPlugin {
             configuration.config.getString("messages.prefix", "&8[&6Timer&8]"));
         Bukkit.getConsoleSender().sendMessage(prefix + " &7Activated!");
 
-        getCommand("timer").setExecutor(new TimerCommand());
+        LifecycleEventManager<Plugin> manager = this.getLifecycleManager();
+        manager.registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            final Commands commands = event.registrar();
+            commands.register(TimerBrigadierCommand.createCommand(), "Timer command");
+        });
+
         timer = new Timer(this);
     }
 
