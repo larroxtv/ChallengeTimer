@@ -4,7 +4,6 @@ import dev.larrox.challengeTimer.ChallengeTimer;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
-import java.io.IOException;
 
 public class Config {
 
@@ -29,21 +28,6 @@ public class Config {
         }
 
         this.file = new File(dir, "config.yml");
-
-        if (!file.exists()) {
-            try {
-                boolean created = file.createNewFile();
-                if (!created && plugin != null) {
-                    plugin.getLogger().warning("Could not create config file: " + file.getAbsolutePath());
-                }
-            } catch (IOException e) {
-                if (plugin != null) {
-                    plugin.getLogger().severe("Failed to create config file: " + e.getMessage());
-                } else {
-                    e.printStackTrace();
-                }
-            }
-        }
 
         this.config = YamlConfiguration.loadConfiguration(file);
     }

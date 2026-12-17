@@ -14,6 +14,7 @@ public class TimerBrigadierCommand {
 
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
         return Commands.literal("timer")
+                .requires(source -> source.getSender().hasPermission("challengetimer.admin"))
                 .executes(context -> {
                     sendUsage(context.getSource());
                     return Command.SINGLE_SUCCESS;
@@ -74,14 +75,13 @@ public class TimerBrigadierCommand {
                                     }
 
                                     int time = IntegerArgumentType.getInteger(context, "time");
-                                    timer.setRunning(false);
                                     timer.setTime(time);
+                                    timer.save();
                                     String msgKey = (time != 1) ? "time-set" : "time-set-singular";
                                     String msgTime = getPrefix() + " " + getMessage(msgKey)
                                             .replace("%time%", String.valueOf(time))
                                             .replace("%player%", sender.getName());
                                     Bukkit.broadcastMessage(msgTime);
-                                    timer.setRunning(true);
                                     return Command.SINGLE_SUCCESS;
                                 })
                         )
@@ -102,6 +102,7 @@ public class TimerBrigadierCommand {
 
                             timer.setRunning(false);
                             timer.setTime(0);
+                            timer.save();
                             Bukkit.broadcastMessage(getPrefix() + " " + getMessage("reset").replace("%player%", sender.getName()));
                             return Command.SINGLE_SUCCESS;
                         })

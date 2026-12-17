@@ -42,13 +42,13 @@ public class ChallengeTimer extends JavaPlugin {
     @Override
     public void onLoad() {
         instance = this;
+        saveDefaultConfig();
         configuration = new Config();
         timerData = new TimerData();
     }
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
         configuration.reload();
 
         String prefix = ChatColor.translateAlternateColorCodes('&',

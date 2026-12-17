@@ -1,0 +1,11 @@
+name: ChallengeTimer
+version: '1.0'
+main: dev.larrox.challengeTimer.ChallengeTimer
+api-version: '1.21'
+authors: [ Larrox ]
+website: larrox.dev
+
+permissions:
+  challengetimer.admin:
+    description: Use all /timer commands
+    default: op

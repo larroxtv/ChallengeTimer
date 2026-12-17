@@ -1,0 +1,7 @@
+dev\larrox\challengeTimer\ChallengeTimer.class
+dev\larrox\challengeTimer\commands\TimerBrigadierCommand.class
+dev\larrox\challengeTimer\utils\TimerData.class
+dev\larrox\challengeTimer\utils\Timer$2.class
+dev\larrox\challengeTimer\utils\Timer.class
+dev\larrox\challengeTimer\utils\Timer$1.class
+dev\larrox\challengeTimer\utils\Config.class

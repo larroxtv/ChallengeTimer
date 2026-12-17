@@ -186,6 +186,9 @@ public class Timer {
             public void run() {
                 if (isRunning) {
                     time += 1;
+                    if (time % 60 == 0) {
+                        save();
+                    }
                 }
             }
         }.runTaskTimer(schedulerPlugin, 0L, 20L);
